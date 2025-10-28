@@ -1,0 +1,109 @@
+﻿@model _24DH111170_MyStone.Models.Product
+
+@{
+    ViewBag.Title = "Thêm sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-success fw-bold">
+            <i class="fa fa-plus-circle me-2"></i> THÊM SẢN PHẨM MỚI
+        </h2>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-sm shadow-sm">
+            <i class="fa fa-arrow-left me-1"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    <!-- Thông báo -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fa fa-check-circle me-2"></i>@TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fa fa-exclamation-triangle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @using (Html.BeginForm("Create", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title mb-4 text-secondary fw-bold">Thông tin sản phẩm</h5>
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Tên sản phẩm</label>
+                        @Html.TextBoxFor(m => m.ProductName, new { @class = "form-control", placeholder = "Nhập tên sản phẩm..." })
+                        @Html.ValidationMessageFor(m => m.ProductName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Giá (VNĐ)</label>
+                        @Html.TextBoxFor(m => m.ProductPrice, new { @class = "form-control", placeholder = "VD: 19900000" })
+                        @Html.ValidationMessageFor(m => m.ProductPrice, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Danh mục</label>
+                        @Html.DropDownList("CategoryID", (SelectList)ViewBag.CategoryID, "-- Chọn danh mục --", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(m => m.CategoryID, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Mô tả sản phẩm</label>
+                        @Html.TextAreaFor(m => m.ProductDescription, 4, 80, new { @class = "form-control", placeholder = "Nhập mô tả sản phẩm..." })
+                        @Html.ValidationMessageFor(m => m.ProductDescription, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Ảnh sản phẩm</label>
+                        <input type="file" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.gif" />
+                        <small class="form-text text-muted">Chỉ chấp nhận định dạng JPG, PNG, GIF (tối đa 2MB)</small>
+                        @Html.ValidationMessage("ProductImage", "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-center justify-content-center">
+                        <img id="previewImage" src="~/Content/images/placeholder.png"
+                             alt="Xem trước ảnh" class="img-thumbnail shadow-sm" style="max-width:150px; height:auto;" />
+                    </div>
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-success px-4 shadow-sm">
+                        <i class="fa fa-save me-1"></i> Lưu sản phẩm
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary px-4 shadow-sm">
+                        <i class="fa fa-times me-1"></i> Hủy
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        // Xem trước ảnh khi chọn file
+        document.querySelector('input[name="imageFile"]').addEventListener('change', function (e) {
+            const [file] = e.target.files;
+            if (file) {
+                const preview = document.getElementById('previewImage');
+                preview.src = URL.createObjectURL(file);
+            }
+        });
+    </script>
+}

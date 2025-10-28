@@ -1,0 +1,145 @@
+﻿@model _24DH111170_MyStone.Models.Product
+
+@{
+    ViewBag.Title = "Sửa sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary fw-bold">
+            <i class="fa fa-edit me-2"></i> CẬP NHẬT THÔNG TIN SẢN PHẨM
+        </h2>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-sm shadow-sm">
+            <i class="fa fa-arrow-left me-1"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fa fa-check-circle me-2"></i>@TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fa fa-exclamation-triangle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @using (Html.BeginForm("Edit", "Products", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ProductID)
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title mb-4 text-secondary fw-bold">Thông tin sản phẩm</h5>
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Tên sản phẩm</label>
+                        @Html.TextBoxFor(m => m.ProductName, new { @class = "form-control", placeholder = "Nhập tên sản phẩm..." })
+                        @Html.ValidationMessageFor(m => m.ProductName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Giá (VNĐ)</label>
+                        @Html.TextBoxFor(m => m.ProductPrice, new { @class = "form-control", placeholder = "VD: 19900000" })
+                        @Html.ValidationMessageFor(m => m.ProductPrice, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold">Danh mục</label>
+
+                        <div id="categoryDisplay">
+                            <div class="d-flex justify-content-between align-items-center border rounded px-2 py-1 bg-light">
+                                <span id="currentCategory">@Model.Category.CategoryName</span>
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="btnChangeCategory">
+                                    <i class="fa fa-edit"></i> Thay đổi
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="categorySelect" class="mt-2" style="display:none;">
+                            @Html.DropDownList("CategoryID", (SelectList)ViewBag.CategoryID, "-- Chọn danh mục --", new { @class = "form-select" })
+                        </div>
+
+                        @Html.ValidationMessageFor(m => m.CategoryID, "", new { @class = "text-danger" })
+                    </div>
+
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function () {
+                            const btnChange = document.getElementById("btnChangeCategory");
+                            if (btnChange) {
+                                btnChange.addEventListener("click", function () {
+                                    document.getElementById("categoryDisplay").style.display = "none";
+                                    document.getElementById("categorySelect").style.display = "block";
+                                });
+                            }
+                        });
+                    </script>
+
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Mô tả sản phẩm</label>
+                        @Html.TextAreaFor(m => m.ProductDescription, 4, 80, new { @class = "form-control", placeholder = "Nhập mô tả sản phẩm..." })
+                        @Html.ValidationMessageFor(m => m.ProductDescription, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Ảnh mới (nếu muốn thay đổi)</label>
+                        <input type="file" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.gif" />
+                        <small class="form-text text-muted">Chỉ chấp nhận ảnh JPG, PNG, GIF (tối đa 2MB)</small>
+                        @Html.ValidationMessage("ProductImage", "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 text-center">
+                        <label class="form-label fw-bold">Ảnh hiện tại</label><br />
+                        @if (!string.IsNullOrEmpty(Model.ProductImage))
+                        {
+                            <img id="previewImage"
+                                 src="@Url.Content("~/Content/images/" + Model.ProductImage)"
+                                 class="img-thumbnail shadow-sm mt-2"
+                                 style="max-width:150px; height:auto;" />
+                        }
+                        else
+                        {
+                            <img id="previewImage" src="~/Content/images/placeholder.png"
+                                 class="img-thumbnail shadow-sm mt-2"
+                                 style="max-width:150px; height:auto;" />
+                        }
+                    </div>
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                        <i class="fa fa-save me-1"></i> Lưu thay đổi
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary px-4 shadow-sm">
+                        <i class="fa fa-times me-1"></i> Hủy
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        // Xem trước ảnh mới khi chọn file
+        document.querySelector('input[name="imageFile"]').addEventListener('change', function (e) {
+            const [file] = e.target.files;
+            if (file) {
+                const preview = document.getElementById('previewImage');
+                preview.src = URL.createObjectURL(file);
+            }
+        });
+    </script>
+}

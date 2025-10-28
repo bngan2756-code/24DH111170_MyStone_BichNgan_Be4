@@ -1,0 +1,103 @@
+﻿@model _24DH111170_MyStone.Models.Category
+
+@{
+    ViewBag.Title = "Chỉnh sửa danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4 category-edit">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary fw-bold">
+            <i class="fa fa-edit me-2"></i> CHỈNH SỬA DANH MỤC
+        </h2>
+        <a href="@Url.Action("Index", "Categories")" class="btn btn-outline-secondary btn-sm shadow-sm">
+            <i class="fa fa-arrow-left me-1"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    <!-- Thông báo -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fa fa-check-circle me-2"></i>@TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fa fa-exclamation-triangle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Form chỉnh sửa -->
+    @using (Html.BeginForm("Edit", "Categories", FormMethod.Post, new { area = "Admin" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.CategoryID)
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title text-secondary fw-bold mb-4">Thông tin danh mục</h5>
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-bold">Tên danh mục</label>
+                        @Html.TextBoxFor(model => model.CategoryName, new { @class = "form-control", placeholder = "Nhập tên danh mục..." })
+                        @Html.ValidationMessageFor(model => model.CategoryName, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                        <i class="fa fa-save me-1"></i> Lưu thay đổi
+                    </button>
+                    <a href="@Url.Action("Index", "Categories")" class="btn btn-secondary px-4 shadow-sm">
+                        <i class="fa fa-times me-1"></i> Hủy
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<!-- CSS -->
+<style>
+    .category-edit .card {
+        border-radius: 12px;
+        transition: all 0.3s ease;
+    }
+
+        .category-edit .card:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+    .category-edit label {
+        color: #0d6efd;
+    }
+
+    .category-edit .btn {
+        border-radius: 8px;
+    }
+
+    .category-edit .btn-primary {
+        background-color: #0d6efd;
+        border: none;
+    }
+
+        .category-edit .btn-primary:hover {
+            background-color: #0b5ed7;
+        }
+
+    .category-edit .btn-secondary:hover {
+        background-color: #adb5bd;
+    }
+</style>

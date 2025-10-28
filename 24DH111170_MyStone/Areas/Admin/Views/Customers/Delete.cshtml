@@ -1,0 +1,75 @@
+﻿@model _24DH111170_MyStone.Models.Customer
+
+@{
+    ViewBag.Title = "Xóa khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-danger fw-bold">
+          XÓA KHÁCH HÀNG
+        </h2>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-sm shadow-sm">
+            <i class="fa fa-arrow-left me-1"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    <!-- Cảnh báo xác nhận -->
+    <div class="alert alert-warning shadow-sm" role="alert">
+        <i class="fa fa-exclamation-triangle me-2"></i>
+        <strong>Bạn có chắc chắn muốn xóa khách hàng này không?</strong><br />
+        Hành động này không thể hoàn tác sau khi thực hiện.
+    </div>
+
+    <!-- Thông tin khách hàng -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title text-secondary fw-bold mb-4">Thông tin khách hàng sẽ bị xóa</h5>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-muted">Họ và tên</label>
+                    <div class="form-control bg-light">@Model.CustomerName</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-muted">Số điện thoại</label>
+                    <div class="form-control bg-light">@Model.CustomerPhone</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-muted">Email</label>
+                    <div class="form-control bg-light">@Model.CustomerEmail</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-muted">Địa chỉ</label>
+                    <div class="form-control bg-light">@Model.CustomerAddress</div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-bold text-muted">Tài khoản đăng nhập</label>
+                    <div class="form-control bg-light">@Model.Username</div>
+                </div>
+
+             
+            </div>
+
+            <!-- Form xác nhận xóa -->
+            @using (Html.BeginForm("Delete", "Customers", FormMethod.Post, new { area = "Admin" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.CustomerID)
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                        <i class="fa fa-trash me-1"></i> Xóa ngay
+                    </button>
+                  
+                </div>
+            }
+        </div>
+    </div>
+</div>

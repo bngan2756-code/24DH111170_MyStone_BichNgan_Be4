@@ -1,0 +1,42 @@
+﻿@model _24DH111170_MyStone.Models.Category
+
+@{
+    ViewBag.Title = "Xóa danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg border-danger">
+        <div class="card-header bg-danger text-white text-center">
+            <h3 class="mb-0">⚠️ XÓA THÔNG TIN SẢN PHẨM</h3>
+        </div>
+
+        <div class="card-body text-center">
+            <h5 class="text-danger fw-bold mb-4">
+                Bạn có chắc chắn muốn xóa danh mục này không?
+            </h5>
+
+            <div class="alert alert-warning text-start mx-auto" style="max-width: 500px;">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 fw-bold">Tên danh mục:</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.CategoryName)</dd>
+                </dl>
+            </div>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                <div class="mt-4 d-flex justify-content-center gap-3">
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="bi bi-trash"></i> Xóa
+                    </button>
+                    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-secondary px-4" })
+                </div>
+            }
+        </div>
+
+        <div class="card-footer text-center text-muted small">
+            Thao tác này không thể hoàn tác. Hãy kiểm tra kỹ trước khi xóa!
+        </div>
+    </div>
+</div>

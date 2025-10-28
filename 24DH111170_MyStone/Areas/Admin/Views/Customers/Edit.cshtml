@@ -1,0 +1,96 @@
+﻿@model _24DH111170_MyStone.Models.Customer
+
+@{
+    ViewBag.Title = "Chỉnh sửa khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary fw-bold">
+            <i class="fa fa-edit me-2"></i> CHỈNH SỬA THÔNG TIN KHÁCH HÀNG
+        </h2>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-sm shadow-sm">
+            <i class="fa fa-arrow-left me-1"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    <!-- Thông báo -->
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fa fa-check-circle me-2"></i>@TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fa fa-exclamation-triangle me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Form chỉnh sửa -->
+    @using (Html.BeginForm("Edit", "Customers", FormMethod.Post, new { area = "Admin" }))
+
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.CustomerID)
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="card-title text-secondary fw-bold mb-4">Cập nhật thông tin khách hàng</h5>
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Họ và tên</label>
+                        @Html.TextBoxFor(m => m.CustomerName, new { @class = "form-control", placeholder = "Nhập họ tên khách hàng..." })
+                        @Html.ValidationMessageFor(m => m.CustomerName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Số điện thoại</label>
+                        @Html.TextBoxFor(m => m.CustomerPhone, new { @class = "form-control", placeholder = "Nhập số điện thoại..." })
+                        @Html.ValidationMessageFor(m => m.CustomerPhone, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Email</label>
+                        @Html.TextBoxFor(m => m.CustomerEmail, new { @class = "form-control", placeholder = "Nhập địa chỉ email..." })
+                        @Html.ValidationMessageFor(m => m.CustomerEmail, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Địa chỉ</label>
+                        @Html.TextBoxFor(m => m.CustomerAddress, new { @class = "form-control", placeholder = "Nhập địa chỉ khách hàng..." })
+                        @Html.ValidationMessageFor(m => m.CustomerAddress, "", new { @class = "text-danger" })
+                    </div>
+
+                    <!-- Username (readonly) -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Tài khoản đăng nhập</label>
+                        <input type="text" class="form-control bg-light" value="@Model.Username" readonly />
+                        @Html.HiddenFor(m => m.Username)
+                    </div>
+                </div>
+
+                <div class="mt-4 text-end">
+                    <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                        <i class="fa fa-save me-1"></i> Lưu thay đổi
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary px-4 shadow-sm">
+                        <i class="fa fa-times me-1"></i> Hủy
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

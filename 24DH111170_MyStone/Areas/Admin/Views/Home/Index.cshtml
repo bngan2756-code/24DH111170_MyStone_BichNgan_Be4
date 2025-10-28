@@ -1,0 +1,122 @@
+﻿@model _24DH111170_MyStone.Models.Customer
+@{
+    ViewBag.Title = "Trang quản trị";
+    Layout = "~/Areas/Admin/Views/Shared/Admin_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">
+            <i class="fa fa-tachometer-alt me-2"></i> Trang Chủ
+        </h2>
+        <span class="text-muted fst-italic">Ngày : @DateTime.Now.ToString("dd/MM/yyyy ")</span>
+    </div>
+
+    <!-- Thống kê tổng quan -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 bg-gradient-primary text-white text-center p-3" style="background: linear-gradient(135deg, #007bff, #00c6ff);">
+                <i class="fa fa-box fa-2x mb-2"></i>
+                <h5>Tổng sản phẩm</h5>
+                <h3>@ViewBag.TotalProducts</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 bg-gradient-success text-white text-center p-3" style="background: linear-gradient(135deg, #28a745, #77dd77);">
+                <i class="fa fa-list-alt fa-2x mb-2"></i>
+                <h5>Tổng danh mục</h5>
+                <h3>@ViewBag.TotalCategories</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-white text-center p-3" style="background: linear-gradient(135deg, #ff9800, #ffc107);">
+                <i class="fa fa-users fa-2x mb-2"></i>
+                <h5>Người dùng</h5>
+                <h3>@ViewBag.TotalUsers</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-white text-center p-3" style="background: linear-gradient(135deg, #dc3545, #ff6b6b);">
+                <i class="fa fa-dollar-sign fa-2x mb-2"></i>
+                <h5>Doanh thu (tháng)</h5>
+                <h3>@String.Format("{0:N0}", ViewBag.MonthlyRevenue) ₫</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ -->
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white fw-bold">
+                    <i class="fa fa-chart-bar me-2"></i> Biểu đồ số lượng sản phẩm theo danh mục
+                </div>
+                <div class="card-body">
+                    <canvas id="categoryChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-success text-white fw-bold">
+                    <i class="fa fa-chart-line me-2"></i> Biểu đồ doanh thu 6 tháng gần nhất
+                </div>
+                <div class="card-body">
+                    <canvas id="revenueChart" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Biểu đồ sản phẩm theo danh mục
+        var ctx1 = document.getElementById('categoryChart').getContext('2d');
+        var categoryChart = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Encode(ViewBag.CategoryNames)),
+                datasets: [{
+                    label: 'Số lượng sản phẩm',
+                    data: @Html.Raw(Json.Encode(ViewBag.ProductCounts)),
+                    backgroundColor: ['#007bff', '#28a745', '#ffc107', '#dc3545', '#6f42c1']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // Biểu đồ doanh thu 6 tháng gần nhất
+        var ctx2 = document.getElementById('revenueChart').getContext('2d');
+        var revenueChart = new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Json.Encode(ViewBag.Months)),
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: @Html.Raw(Json.Encode(ViewBag.RevenueData)),
+                    fill: true,
+                    borderColor: '#28a745',
+                    backgroundColor: 'rgba(40, 167, 69, 0.2)',
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+}
